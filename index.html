@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reflection Booklet — Student Self-Check-In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EFE4;
+    --paper-2:#ECE6D6;
+    --ink:#23262B;
+    --ink-soft:#5B5F66;
+    --teal:#146356;
+    --teal-dim:#EAF1EF;
+    --gold:#B8892B;
+    --line:#D9D2BF;
+    --brick:#9C4221;
+    --brick-dim:#F5E9E2;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 100% 42px;
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  .wrap{max-width:760px; margin:0 auto; padding:48px 24px 120px;}
+
+  .masthead{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:14px; margin-bottom:6px;
+  }
+  .masthead .stamp{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--teal); border:1px solid var(--teal); padding:4px 8px; border-radius:var(--radius);
+  }
+  .masthead .num{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);}
+
+  h1.title{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(28px,5vw,42px);
+    margin:18px 0 4px; letter-spacing:-.01em;
+  }
+  .sub{color:var(--ink-soft); font-size:15px; max-width:56ch; line-height:1.55;}
+
+  .cover-note{
+    margin-top:28px; padding:18px 20px; background:var(--paper-2);
+    border-left:3px solid var(--teal); font-size:14px; line-height:1.6; color:var(--ink);
+  }
+
+  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px;}
+  .field-grid.thirds{grid-template-columns:1fr 1fr 1fr;}
+  label{
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:6px;
+  }
+  input[type=text]{
+    width:100%; border:none; border-bottom:1.5px solid var(--ink); background:transparent;
+    padding:6px 2px; font-family:'IBM Plex Sans'; font-size:15px; color:var(--ink);
+  }
+  input[type=text]:focus{outline:none; border-bottom-color:var(--teal);}
+
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:.06em;
+    background:var(--ink); color:var(--paper); border:none; padding:13px 22px; border-radius:var(--radius);
+    cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{background:var(--teal);}
+  .btn:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  .btn.ghost{
+    background:transparent; color:var(--ink); border:1.5px solid var(--ink);
+  }
+  .btn.ghost:hover{border-color:var(--teal); color:var(--teal); background:transparent;}
+  .btn[disabled]{opacity:.35; cursor:not-allowed; background:var(--ink-soft);}
+
+  .actions{margin-top:34px; display:flex; gap:12px; flex-wrap:wrap;}
+
+  /* pages / areas */
+  .page{display:none;}
+  .page.active{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  .area-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom:2px solid var(--ink); padding-bottom:10px; margin:40px 0 6px;
+  }
+  .area-head h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:22px; margin:0;
+  }
+  .area-head .letter{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--teal);
+    border:1px solid var(--teal); padding:2px 8px; border-radius:var(--radius); margin-right:10px;
+  }
+  .area-desc{color:var(--ink-soft); font-size:13.5px; margin-bottom:22px; max-width:56ch;}
+
+  .row{
+    display:grid; grid-template-columns:34px 1fr auto; gap:14px;
+    align-items:start; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .row .sr{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); padding-top:3px;}
+  .row .stmt{font-size:15px; line-height:1.5; padding-top:1px;}
+
+  .resp{display:flex; align-items:center; gap:10px;}
+  .opt{position:relative;}
+  .opt input{position:absolute; opacity:0; width:1px; height:1px;}
+  .opt .pill{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em;
+    border:1.5px solid var(--line); color:var(--ink-soft); padding:7px 10px; border-radius:20px;
+    cursor:pointer; user-select:none; display:inline-block; white-space:nowrap; transition:.15s ease;
+  }
+  .opt input:checked + .pill{
+    border-color:var(--teal); color:#fff; background:var(--teal);
+  }
+  .opt input:focus-visible + .pill{outline:3px solid var(--gold); outline-offset:2px;}
+
+  /* the signature element: hand-marked score oval */
+  .oval{
+    width:30px; height:18px; border:1.8px solid var(--ink); border-radius:50%;
+    margin-left:4px; position:relative; flex:none;
+  }
+  .oval::after{
+    content:''; position:absolute; inset:2px; border-radius:50%;
+    background:var(--gold); transform:scale(0); transition:transform .28s cubic-bezier(.34,1.56,.64,1);
+    transform-origin:center;
+  }
+  .oval.filled::after{transform:scale(1);}
+
+  .area-nav{display:flex; justify-content:space-between; margin:30px 0 60px;}
+
+  .progress-rail{
+    position:sticky; top:0; z-index:5; background:var(--paper);
+    padding:10px 0 6px; margin-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .progress-track{height:3px; background:var(--line); position:relative; overflow:hidden;}
+  .progress-fill{height:100%; background:var(--teal); width:0%; transition:width .3s ease;}
+  .progress-label{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; display:flex; justify-content:space-between;
+  }
+
+  /* results */
+  .score-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:28px 0;}
+  .score-box{
+    border:1.5px solid var(--ink); padding:18px; background:var(--paper-2); position:relative;
+  }
+  .score-box .letter{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--teal); text-transform:uppercase; letter-spacing:.06em;
+  }
+  .score-box h3{font-family:'Fraunces', serif; font-size:17px; margin:6px 0 10px; font-weight:600;}
+  .score-box .num{
+    font-family:'Fraunces', serif; font-size:38px; font-weight:600; color:var(--ink);
+  }
+  .score-box .band{
+    display:inline-block; margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:.06em; padding:3px 9px; border-radius:20px;
+  }
+  .band.low{background:var(--teal-dim); color:var(--teal);}
+  .band.some{background:#F4EBD6; color:var(--gold);}
+  .band.notable{background:var(--brick-dim); color:var(--brick);}
+
+  .total-panel{
+    margin-top:8px; border:2px solid var(--ink); padding:22px; text-align:center; background:var(--paper-2);
+  }
+  .total-panel .num{font-family:'Fraunces', serif; font-size:56px; font-weight:600;}
+  .total-panel .cap{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft);}
+
+  .note-box{
+    margin-top:26px; padding:18px 20px; border-left:3px solid var(--brick); background:var(--brick-dim);
+    font-size:13.5px; line-height:1.6;
+  }
+  .note-box.calm{border-left-color:var(--teal); background:var(--teal-dim);}
+  .note-box strong{display:block; margin-bottom:6px; font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em;}
+
+  footer{margin-top:60px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-soft); text-align:center;}
+
+  @media print{
+    .progress-rail, .actions, .area-nav, header .stamp{display:none !important;}
+    .page{display:block !important;}
+    body{background:#fff;}
+  }
+
+  @media (max-width:600px){
+    .row{grid-template-columns:26px 1fr; }
+    .row .sr{grid-column:1;}
+    .row .stmt{grid-column:2;}
+    .resp{grid-column:1 / -1; margin-top:10px; flex-wrap:wrap;}
+    .field-grid, .field-grid.thirds{grid-template-columns:1fr;}
+    .score-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <span class="stamp">Self-Reflection Booklet</span>
+    <span class="num" id="pageStamp">Cover</span>
+  </div>
+
+  <!-- COVER PAGE -->
+  <section class="page active" id="page-cover">
+    <h1 class="title">A Quiet Check-In</h1>
+    <p class="sub">A short, private self-reflection form covering four areas of student life: family, teachers &amp; academics, social confidence, and emotional wellbeing. There are no right answers — answer honestly, based on how things have generally felt recently.</p>
+
+    <div class="cover-note">
+      This is a reflection tool, not a medical or psychological test. It won't diagnose anything. Its only job is to help you notice patterns worth talking through with someone you trust — a mentor, counsellor, or faculty advisor.
+    </div>
+
+    <div class="field-grid thirds">
+      <div>
+        <label for="fName">Name</label>
+        <input type="text" id="fName" placeholder="Your name">
+      </div>
+      <div>
+        <label for="fRoll">Roll no. / ID</label>
+        <input type="text" id="fRoll" placeholder="e.g. AIT2026-045">
+      </div>
+      <div>
+        <label for="fClass">Class / Branch</label>
+        <input type="text" id="fClass" placeholder="e.g. SE Mechanical">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="startBtn">Begin ↦</button>
+    </div>
+  </section>
+
+  <!-- PROGRESS RAIL (hidden on cover) -->
+  <div class="progress-rail" id="progressRail" style="display:none;">
+    <div class="progress-label"><span id="progLabel">Area A of D</span><span id="progCount">0 / 0 answered</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+
+  <div id="areasHost"></div>
+
+  <!-- RESULTS PAGE -->
+  <section class="page" id="page-results">
+    <div class="area-head" style="border-bottom:2px solid var(--ink);">
+      <h2><span class="letter">✓</span>Your Scorecard</h2>
+    </div>
+    <p class="area-desc">Higher scores mean the statements in that area felt more true for you lately. Treat this as a starting point for a conversation, not a verdict.</p>
+
+    <div class="score-grid" id="scoreGrid"></div>
+
+    <div class="total-panel">
+      <div class="cap">Overall reflection score</div>
+      <div class="num" id="totalNum">0</div>
+      <div class="cap" id="totalOutOf">out of 0</div>
+    </div>
+
+    <div id="noteHost"></div>
+
+    <div class="actions">
+      <button class="btn ghost" id="printBtn">Print / Save as PDF</button>
+      <button class="btn ghost" id="csvBtn">Download responses (.csv)</button>
+      <button class="btn" id="restartBtn">Start over</button>
+    </div>
+
+    <div class="note-box calm">
+      <strong>If any area feels heavy</strong>
+      You don't have to sit with it alone. Talk to a teacher, mentor, or counsellor you trust. In India, the government's KIRAN mental health helpline (1800-599-0019) is free, confidential, and available 24/7.
+    </div>
+  </section>
+
+  <footer>Built as a private, client-side tool — nothing here is sent to a server unless you choose to submit your CSV somewhere yourself.</footer>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const AREAS = [
+  {
+    key:'A', title:'Family & Home', desc:'How connected and understood you feel within your family.',
+    items:[
+      "I feel my parents compare me unfavourably with other students.",
+      "My parents dismiss my opinions without really hearing me out.",
+      "I hesitate to tell my parents about a low grade or a mistake I've made.",
+      "I keep worries about my future mostly to myself, away from my family.",
+      "My parents expect me to follow the career path they've chosen for me.",
+      "There's frequent tension between my parents at home.",
+      "I sometimes feel like an outsider within my own family.",
+      "Even a short time away from my family leaves me uneasy.",
+      "I lean on my parents to make decisions I could probably make myself.",
+      "My siblings and I disagree more often than we get along."
+    ]
+  },
+  {
+    key:'B', title:'Teachers & Academics', desc:'How supported you feel in the classroom and with your studies.',
+    items:[
+      "I avoid asking teachers questions even when I'm genuinely confused.",
+      "I feel my efforts in class go mostly unnoticed.",
+      "I doubt whether my teachers really understand what I'm struggling with.",
+      "Some of my classes feel disorganised or under-prepared.",
+      "Feedback from teachers sometimes feels sharper than it needs to be.",
+      "I've been singled out in class in a way that stung.",
+      "I've been scolded for something that wasn't really my fault.",
+      "Making friends among my classmates feels harder than it should.",
+      "I sense more envy than support from some classmates.",
+      "There are subjects I'm weak in, with no clear place to get help."
+    ]
+  },
+  {
+    key:'C', title:'Social & Economic Confidence', desc:'How you feel about your background and standing among peers.',
+    items:[
+      "I feel underdressed or out of place compared to people around me.",
+      "I think a better financial background would open more doors for me.",
+      "My family's financial situation is something I try to keep hidden.",
+      "I hold back from social situations even when I'd like to join in.",
+      "I sense that people are reluctant to get close to my family or me."
+    ]
+  },
+  {
+    key:'D', title:'Emotional Wellbeing & Self-Image', desc:'How steady and confident you feel in yourself day to day.',
+    items:[
+      "The idea of marriage or a long-term commitment worries me.",
+      "Talking to people I'm not close to makes me uneasy.",
+      "Being teased or criticised stays with me for a long time.",
+      "Small setbacks affect me more than I feel they probably should.",
+      "I feel uncertain about which career path is right for me.",
+      "Speaking in front of a group fills me with dread.",
+      "I don't feel like I leave much of an impression on people.",
+      "I feel low about my appearance or physical fitness.",
+      "I feel my hard work rarely gets the recognition it deserves.",
+      "I go into new tasks already half-expecting them not to go well."
+    ]
+  }
+];
+const RESPONSES = [
+  {label:'True', value:2},
+  {label:'Partially true', value:1},
+  {label:'Untrue', value:0}
+];
+
+/* ---------- STATE ---------- */
+const state = { answers:{} }; // answers[areaKey][itemIndex] = value
+AREAS.forEach(a => state.answers[a.key] = {});
+
+/* ---------- RENDER AREA PAGES ---------- */
+const host = document.getElementById('areasHost');
+AREAS.forEach((area, aIdx) => {
+  const section = document.createElement('section');
+  section.className = 'page';
+  section.id = 'page-area-' + area.key;
+
+  const rowsHtml = area.items.map((stmt, i) => `
+    <div class="row" data-area="${area.key}" data-idx="${i}">
+      <div class="sr">${i+1}.</div>
+      <div class="stmt">${stmt}</div>
+      <div class="resp">
+        ${RESPONSES.map((r,ri) => `
+          <label class="opt">
+            <input type="radio" name="q-${area.key}-${i}" value="${r.value}" data-area="${area.key}" data-idx="${i}">
+            <span class="pill">${r.label}</span>
+          </label>
+        `).join('')}
+        <span class="oval" id="oval-${area.key}-${i}"></span>
+      </div>
+    </div>
+  `).join('');
+
+  section.innerHTML = `
+    <div class="area-head">
+      <h2><span class="letter">${area.key}</span>${area.title}</h2>
+    </div>
+    <p class="area-desc">${area.desc}</p>
+    ${rowsHtml}
+    <div class="area-nav">
+      <button class="btn ghost" data-nav="prev">← Back</button>
+      <button class="btn" data-nav="next">${aIdx === AREAS.length-1 ? 'See my scorecard →' : 'Next area →'}</button>
+    </div>
+  `;
+  host.appendChild(section);
+});
+
+/* ---------- NAVIGATION ---------- */
+const pages = ['cover', ...AREAS.map(a=>'area-'+a.key), 'results'];
+let current = 0;
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  current = pages.indexOf(id);
+  document.getElementById('pageStamp').textContent =
+    id === 'cover' ? 'Cover' : id === 'results' ? 'Scorecard' : 'Area ' + id.split('-')[1];
+  document.getElementById('progressRail').style.display = (id === 'cover') ? 'none' : 'flex';
+  document.getElementById('progressRail').style.display = (id === 'cover') ? 'none' : 'block';
+  if(id !== 'cover' && id !== 'results'){
+    const aIdx = AREAS.findIndex(a=>'area-'+a.key === id);
+    document.getElementById('progLabel').textContent = `Area ${AREAS[aIdx].key} of ${AREAS[AREAS.length-1].key}  ·  ${AREAS[aIdx].title}`;
+  }
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('startBtn').addEventListener('click', () => showPage(pages[1]));
+
+host.addEventListener('click', (e) => {
+  const nav = e.target.closest('[data-nav]');
+  if(!nav) return;
+  const dir = nav.dataset.nav;
+  if(dir === 'next'){
+    if(current === pages.length - 2){ // last area -> results
+      computeAndRenderResults();
+      showPage('results');
+    } else {
+      showPage(pages[current+1]);
+    }
+  } else {
+    showPage(pages[current-1]);
+  }
+});
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  document.querySelectorAll('.oval').forEach(o => o.classList.remove('filled'));
+  AREAS.forEach(a => state.answers[a.key] = {});
+  showPage('cover');
+});
+
+/* ---------- ANSWER CAPTURE + SIGNATURE OVAL ---------- */
+host.addEventListener('change', (e) => {
+  const input = e.target;
+  if(input.type !== 'radio') return;
+  const area = input.dataset.area, idx = input.dataset.idx;
+  state.answers[area][idx] = Number(input.value);
+  const oval = document.getElementById(`oval-${area}-${idx}`);
+  oval.classList.add('filled');
+  updateProgress();
+});
+
+function updateProgress(){
+  const totalItems = AREAS.reduce((s,a)=>s+a.items.length,0);
+  const answered = AREAS.reduce((s,a)=>s+Object.keys(state.answers[a.key]).length,0);
+  const fill = document.getElementById('progFill');
+  const count = document.getElementById('progCount');
+  if(fill) fill.style.width = (totalItems ? (answered/totalItems*100) : 0) + '%';
+  if(count) count.textContent = `${answered} / ${totalItems} answered`;
+}
+
+/* ---------- SCORING ---------- */
+function bandFor(score, max){
+  const pct = score / max;
+  if(pct < 0.34) return {cls:'low', label:'Low'};
+  if(pct < 0.67) return {cls:'some', label:'Some'};
+  return {cls:'notable', label:'Notable'};
+}
+
+function computeAndRenderResults(){
+  const grid = document.getElementById('scoreGrid');
+  grid.innerHTML = '';
+  let grandTotal = 0, grandMax = 0;
+
+  AREAS.forEach(area => {
+    const max = area.items.length * 2;
+    let sum = 0;
+    area.items.forEach((_, i) => sum += (state.answers[area.key][i] ?? 0));
+    grandTotal += sum; grandMax += max;
+    const band = bandFor(sum, max);
+    const box = document.createElement('div');
+    box.className = 'score-box';
+    box.innerHTML = `
+      <div class="letter">Area ${area.key}</div>
+      <h3>${area.title}</h3>
+      <div class="num">${sum}<span style="font-size:16px;color:var(--ink-soft);"> / ${max}</span></div>
+      <span class="band ${band.cls}">${band.label}</span>
+    `;
+    grid.appendChild(box);
+  });
+
+  document.getElementById('totalNum').textContent = grandTotal;
+  document.getElementById('totalOutOf').textContent = 'out of ' + grandMax;
+
+  const overallBand = bandFor(grandTotal, grandMax);
+  const noteHost = document.getElementById('noteHost');
+  noteHost.innerHTML = '';
+  if(overallBand.cls === 'notable'){
+    noteHost.innerHTML = `<div class="note-box">
+      <strong>What this might mean</strong>
+      A number of areas scored on the higher side. That's worth taking seriously — not as a diagnosis, but as a signal that this might be a good time to talk things through with a counsellor, mentor, or someone else you trust.
+    </div>`;
+  } else if(overallBand.cls === 'some'){
+    noteHost.innerHTML = `<div class="note-box calm">
+      <strong>What this might mean</strong>
+      A mix of steady and stretched areas — pretty normal for student life. Worth keeping an eye on any single area that scored noticeably higher than the rest.
+    </div>`;
+  } else {
+    noteHost.innerHTML = `<div class="note-box calm">
+      <strong>What this might mean</strong>
+      Things look fairly settled across the board right now. Revisit this check-in occasionally — how you're doing can shift over a semester.
+    </div>`;
+  }
+}
+
+/* ---------- PRINT ---------- */
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+/* ---------- CSV EXPORT ---------- */
+document.getElementById('csvBtn').addEventListener('click', () => {
+  const name = document.getElementById('fName').value || 'unnamed';
+  const roll = document.getElementById('fRoll').value || '';
+  const cls  = document.getElementById('fClass').value || '';
+  let rows = [['Name','Roll No','Class','Area','Item No','Statement','Response Value']];
+  AREAS.forEach(area => {
+    area.items.forEach((stmt, i) => {
+      rows.push([name, roll, cls, area.key, i+1, stmt, state.answers[area.key][i] ?? '']);
+    });
+  });
+  rows.push([]);
+  rows.push(['Name','Roll No','Class','Area','Score','Max']);
+  AREAS.forEach(area => {
+    const max = area.items.length*2;
+    let sum = 0; area.items.forEach((_,i)=> sum += (state.answers[area.key][i] ?? 0));
+    rows.push([name, roll, cls, area.key, sum, max]);
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${name.replace(/\s+/g,'_') || 'responses'}_reflection_booklet.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+updateProgress();
+</script>
+</body>
+</html>
